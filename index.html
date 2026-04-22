@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP Physics 1 — Annotated Formula Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --card: #1a1e28;
+    --border: #252a38;
+    --accent: #f0c040;
+    --accent2: #5bc8af;
+    --accent3: #e07070;
+    --accent4: #8888ff;
+    --text: #e8eaf0;
+    --muted: #7a8099;
+    --formula-bg: #0a0c12;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+  }
+
+  .header-sub {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    margin-top: 2px;
+  }
+
+  .legend {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Layout */
+  .container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 36px 40px;
+  }
+
+  .section {
+    margin-bottom: 48px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--text);
+  }
+
+  .section-tag {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-left: auto;
+  }
+
+  .tag-kinematics { background: #1a2035; color: var(--accent4); border: 1px solid #333a60; }
+  .tag-dynamics { background: #1f1a20; color: #d080d0; border: 1px solid #50305a; }
+  .tag-momentum { background: #1a2520; color: var(--accent2); border: 1px solid #2a4540; }
+  .tag-rotation { background: #201a15; color: #e09050; border: 1px solid #4a3020; }
+
+  /* Formula grid */
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 14px;
+  }
+
+  .formula-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+  }
+
+  .formula-card:hover {
+    border-color: #3a4060;
+    transform: translateY(-2px);
+  }
+
+  .formula-card.on-sheet {
+    border-left: 3px solid var(--accent2);
+  }
+
+  .formula-card.derived {
+    border-left: 3px solid var(--accent);
+  }
+
+  .formula-card.conceptual {
+    border-left: 3px solid var(--accent4);
+  }
+
+  .formula-card.warning {
+    border-left: 3px solid var(--accent3);
+  }
+
+  .card-top {
+    background: var(--formula-bg);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .formula-display {
+    font-size: 16px;
+    color: #fff;
+    font-family: 'DM Mono', monospace;
+    flex: 1;
+  }
+
+  .card-badge {
+    font-size: 9px;
+    font-family: 'DM Mono', monospace;
+    padding: 3px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 10px;
+  }
+
+  .badge-sheet { background: #1a3028; color: var(--accent2); border: 1px solid var(--accent2); }
+  .badge-derived { background: #2a2510; color: var(--accent); border: 1px solid var(--accent); }
+  .badge-concept { background: #1a1a35; color: var(--accent4); border: 1px solid var(--accent4); }
+  .badge-warn { background: #2a1515; color: var(--accent3); border: 1px solid var(--accent3); }
+
+  .card-body {
+    padding: 14px 18px;
+  }
+
+  .card-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .card-annotation {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .card-annotation strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .card-annotation .key {
+    color: var(--accent2);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+  }
+
+  .card-annotation .warn {
+    color: var(--accent3);
+  }
+
+  /* Variables row */
+  .vars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .var-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* Tips box */
+  .tip-box {
+    background: #161a10;
+    border: 1px solid #2a3520;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    font-size: 11px;
+    color: #8aad70;
+    font-family: 'DM Mono', monospace;
+    line-height: 1.6;
+  }
+
+  .tip-box::before {
+    content: "💡 ";
+  }
+
+  /* Wide card */
+  .formula-card.wide {
+    grid-column: span 2;
+  }
+
+  /* Divider */
+  .sub-section {
+    margin-bottom: 10px;
+  }
+
+  .sub-label {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    padding-left: 2px;
+  }
+
+  /* MathJax override */
+  mjx-container {
+    font-size: 1em !important;
+  }
+
+  @media (max-width: 800px) {
+    .header { flex-direction: column; gap: 12px; padding: 20px; }
+    .container { padding: 20px; }
+    .formula-grid { grid-template-columns: 1fr; }
+    .formula-card.wide { grid-column: span 1; }
+    .legend { flex-wrap: wrap; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header-title">AP Physics 1 — Annotated Formula Sheet</div>
+    <div class="header-sub">Units 1–4 · Kinematics · Dynamics · Momentum & Energy · Rotation</div>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#5bc8af"></div>On Sheet</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f0c040"></div>Derived</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#8888ff"></div>Conceptual</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#e07070"></div>Watch Out</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- UNIT 1: KINEMATICS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title">Kinematics</div>
+      <div class="section-tag tag-kinematics">UNIT 1</div>
+    </div>
+    <div class="formula-grid">
+
+      <div class="formula-card on-sheet">
+        <div class="card-top">
+          <div class="formula-display">\(v_x = v_{x0} + a_x t\)</div>
+          <div class="card-badge badge-sheet">ON SHEET</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Velocity with Constant Acceleration</div>
+          <div class="card-annotation">Final velocity = initial velocity + (acceleration × time). <strong>Use when you know time.</strong> Also use this vertically by swapping x → y.</div>
+          <div class="vars">
+            <span class="var-tag">v_x = final velocity</span>
+            <span class="var-tag">v_x0 = initial velocity</span>
+            <span class="var-tag">a_x = acceleration</span>
+            <span class="var-tag">t = time</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card on-sheet">
+        <div class="card-top">
+          <div class="formula-display">\(x = x_0 + v_{x0}t + \tfrac{1}{2}a_x t^2\)</div>
+          <div class="card-badge badge-sheet">ON SHEET</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Position with Constant Acceleration</div>
+          <div class="card-annotation">The <strong>main kinematics equation</strong>. Works for both horizontal AND vertical — just change subscripts. If \(v_{x0}=0\), the middle term drops out.</div>
+          <div class="tip-box">For projectiles launched horizontally: vertical v₀=0, so x = ½gt². Solve for t first, then use it horizontally.</div>
+        </div>
+      </div>
+
+      <div class="formula-card on-sheet">
+        <div class="card-top">
+          <div class="formula-display">\(v_x^2 = v_{x0}^2 + 2a_x(x - x_0)\)</div>
+          <div class="card-badge badge-sheet">ON SHEET</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Velocity without Time</div>
+          <div class="card-annotation"><strong>Use when time is not given and not needed.</strong> Perfect for max height (set v=0), or finding speed after falling a distance. Also used in rotation problems for angular kinematics.</div>
+          <div class="tip-box">At max height of projectile: v_y = 0. Plug in to find height directly.</div>
+        </div>
+      </div>
+
+      <div class="formula-card derived">
+        <div class="card-top">
+          <div class="formula-display">\(v_x = v_0\cos\theta,\quad v_y = v_0\sin\theta\)</div>
+          <div class="card-badge badge-derived">DERIVED</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Projectile Component Decomposition</div>
+          <div class="card-annotation">Not on sheet — comes from <strong>basic trig</strong>: SOH CAH TOA. Always the first step for angled launches. Horizontal component stays constant; vertical component changes due to gravity.</div>
+          <div class="vars">
+            <span class="var-tag">θ = launch angle</span>
+            <span class="var-tag">v₀ = initial speed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card conceptual">
+        <div class="card-top">
+          <div class="formula-display">Horizontal: a = 0 &nbsp;|&nbsp; Vertical: a = g</div>
+          <div class="card-badge badge-concept">CONCEPTUAL</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Projectile Independence Principle</div>
+          <div class="card-annotation">Horizontal and vertical motions are <strong>completely independent</strong>. No horizontal force → constant horizontal velocity. Gravity only acts vertically. Time is the <strong>bridge</strong> connecting both dimensions.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- UNIT 2: DYNAMICS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title">Dynamics</div>
+      <div class="section-tag tag-dynamics">UNIT 2</div>
+    </div>
+    <div class="formula-grid">
+
+      <div class="formula-card on-sheet">
+        <div class="card-top">
+          <div class="formula-display">\(\vec{a}_{sys} = \dfrac{\sum\vec{F}}{m_{sys}} = \dfrac{\vec{F}_{net}}{m_{sys}}\)</div>
+          <div class="card-badge badge-sheet">ON SHEET</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Newton's 2nd Law (as on your sheet)</div>
+          <div class="card-annotation">The <strong>most used formula in all of dynamics</strong>. Rearranges to F=ma. Apply separately for x and y directions. Always draw FBD first to identify all forces.</div>
+          <div class="tip-box">Always pick a positive direction before applying. Down is often positive for falling objects.</div>
+        </div>
+      </div>
+
+      <div class="formula-card derived">
+        <div class="card-top">
+          <div class="formula-display">\(T = m(g - a)\)</div>
+          <div class="card-badge badge-derived">DERIVED</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Tension in a Falling System</div>
+          <div class="card-annotation">Not on sheet. Derived by applying \(F_{net}=ma\) to the hanging block: <span class="key">mg - T = ma → T = m(g-a)</span>. <span class="warn">T is always less than mg when block accelerates down.</span></div>
+          <div class="tip-box">Built fresh every time from FBD + Newton's 2nd. Never memorize — always derive.</div>
+        </div>
+      </div>
+
+      <div class="formula-card derived">
+        <div class="card-top">
+          <div class="formula-display">\(F_{fr} = \mu_k F_N \quad\text{or}\quad F_{fr} \leq \mu_s F_N\)</div>
+          <div class="card-badge badge-derived">DERIVED</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Friction Force</div>
+          <div class="card-annotation">Kinetic: object is already moving. Static: object is at rest — friction matches applied force <strong>up to its max</strong>. <span class="warn">Not affected by surface area.</span></div>
+          <div class="vars">
+            <span class="var-tag">μ_k = kinetic coefficient</span>
+            <span class="var-tag">μ_s = static coefficient</span>
+            <span class="var-tag">F_N = normal force</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card warning">
+        <div class="card-top">
+          <div class="formula-display">\(F_N \neq mg\) always</div>
+          <div class="card-badge badge-warn">WATCH OUT</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Normal Force is NOT Always mg</div>
+          <div class="card-annotation">Normal force varies based on other forces. <span class="warn">On a flat surface with no extra forces: F_N = mg. But if someone pushes down: F_N = mg + F_push. In elevator accelerating up: F_N = m(g+a).</span></div>
+          <div class="tip-box">Always find F_N from Newton's 2nd Law in the vertical direction, not by assuming it equals mg.</div>
+        </div>
+      </div>
+
+      <div class="formula-card conceptual">
+        <div class="card-top">
+          <div class="formula-display">\(F_c = \dfrac{mv^2}{r}\) (net radial force)</div>
+          <div class="card-badge badge-concept">CONCEPTUAL</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Centripetal Force — NOT a New Force</div>
+          <div class="card-annotation"><strong>Never add centripetal force to your FBD.</strong> It is simply whatever existing force points toward the center (tension, gravity, normal). Set that force equal to mv²/r to solve.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- UNIT 3: MOMENTUM & ENERGY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-title">Momentum & Energy</div>
+      <div class="section-tag tag-momentum">UNIT 3</div>
+    </div>
+    <div class="formula-grid">
+
+      <div class="formula-card on-sheet">
+        <div class="card-top">
+          <div class="formula-display">\(\vec{p} = m\vec{v}\)</div>
+          <div class="card-badge badge-sheet">ON SHEET</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Linear Momentum</div>
+          <div class="card-annotation">A vector — direction matters. Conserved when <strong>no net external forces</strong> act on the system. Always conserved in collisions regardless of energy.</div>
+        </div>
+      </div>
+
+      <div class="formula-card on-sheet">
+        <div class="card-top">
+          <div class="formula-display">\(J = \Delta p = F_{avg}\Delta t\)</div>
+          <div class="card-badge badge-sheet">ON SHEET</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Impulse-Momentum Theorem</div>
+          <div class="card-annotation">Impulse = <strong>area under F-t graph</strong>. Same impulse can come from large force × short time OR small force × long time.</div>
+          <div class="tip-box">For a triangle-shaped F-t graph: J = ½ × base × height</div>
+        </div>
+      </div>
+
+      <div class="formula-card derived">
+        <div class="card-top">
+          <div class="formula-display">\(m_1v_{1i} + m_2v_{2i} = m_1v_{1f} + m_2v_{2f}\)</div>
+          <div class="card-badge badge-derived">DERIVED</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Conservation of Momentum</div>
+          <div class="card-annotation">Derived from setting \(p_i = p_f\). <strong>Always conserved in isolated systems.</strong> For perfectly inelastic collisions (stick together): use \(m_1v_1 = (m_1+m_2)v_f\).</div>
+        </div>
+      </div>
+
+      <div class="formula-card on-sheet">
+        <div class="card-top">
+          <div class="formula-display">\(K = \tfrac{1}{2}mv^2\)</div>
+          <div class="card-badge badge-sheet">ON SHEET</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Kinetic Energy</div>
+          <div class="card-annotation">Energy of motion. Always <strong>positive</strong> (scalar). If velocity doubles, KE quadruples. Used in energy conservation problems.</div>
+        </div>
+      </div>
+
+      <div class="formula-card on-sheet">
+        <div class="card-top">
+          <div class="formula-display">\(U_g = mgh \quad U_s = \tfrac{1}{2}kx^2\)</div>
+          <div class="card-badge badge-sheet">ON SHEET</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Potential Energy — Gravitational & Spring</div>
+          <div class="card-annotation">Only defined for <strong>conservative forces</strong>. For gravity: h measured from any consistent reference point. For spring: x measured from equilibrium.</div>
+          <div class="vars">
+            <span class="var-tag">h = height of CM</span>
+            <span class="var-tag">k = spring constant</span>
+            <span class="var-tag">x = displacement from equilibrium</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card derived">
+        <div class="card-top">
+          <div class="formula-display">\(K_f + U_f = K_i + U_i\)</div>
+          <div class="card-badge badge-derived">DERIVED</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Conservation of Mechanical Energy</div>
+          <div class="card-annotation">Only valid when <span class="warn">W_nc = 0</span> (no friction, no air resistance). Derived from \(\Delta E_{mech} = 0\). Most powerful tool for height/speed problems.</div>
+          <div class="tip-box">With friction: K_f + U_f = K_i + U_i + W_nc where W_nc is negative</div>
+        </div>
+      </div>
+
+      <div class="formula-card on-sheet">
+        <div class="card-top">
+          <div class="formula-display">\(W = \vec{F} \cdot \Delta\vec{x} = |F||\Delta x|\cos\theta\)</div>
+          <div class="card-badge badge-sheet">ON SHEET</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Work (Dot Product)</div>
+          <div class="card-annotation">Work is a <strong>scalar</strong>. Positive when force and motion are same direction. <span class="warn">Normal force does zero work (⊥ to motion). Friction does negative work (opposite to motion).</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card conceptual">
+        <div class="card-top">
+          <div class="formula-display">\(F_x = -\dfrac{dU}{dx}\)</div>
+          <div class="card-badge badge-concept">CONCEPTUAL</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Force from Potential Energy Graph</div>
+          <div class="card-annotation">Force = <strong>negative slope</strong> of U(x) graph. Objects always experience force pointing toward <strong>lower</strong> PE. Equilibrium where slope = 0. <span class="warn">Has nothing to do with friction — only conservative forces.</span></div>
+          <div class="tip-box">Stable eq. = valley (rel. min). Unstable eq. = hill (rel. max). Neutral = flat region.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- UNIT 4: ROTATION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title">Rotation & SHM</div>
+      <div class="section-tag tag-rotation">UNIT 4</div>
+    </div>
+    <div class="formula-grid">
+
+      <div class="formula-card on-sheet">
+        <div class="card-top">
+          <div class="formula-display">\(v = r\omega \quad a_T = r\alpha \quad a_r = \omega^2 r\)</div>
+          <div class="card-badge badge-sheet">ON SHEET</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Linking Linear & Rotational Motion</div>
+          <div class="card-annotation"><strong>Key for pulley/disk problems.</strong> If block has acceleration a, disk edge has same a, so \(\alpha = a/r\). Rolling without slipping uses v = rω.</div>
+          <div class="vars">
+            <span class="var-tag">ω = angular velocity</span>
+            <span class="var-tag">α = angular acceleration</span>
+            <span class="var-tag">r = radius</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card on-sheet">
+        <div class="card-top">
+          <div class="formula-display">\(\sum\tau = I\alpha \quad \tau = rF\sin\theta\)</div>
+          <div class="card-badge badge-sheet">ON SHEET</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Rotational Newton's 2nd Law</div>
+          <div class="card-annotation">Torque is the rotational version of force. <strong>Maximized when force is perpendicular (θ=90°).</strong> Always place origin at pivot to cancel pivot forces in FBD.</div>
+        </div>
+      </div>
+
+      <div class="formula-card on-sheet">
+        <div class="card-top">
+          <div class="formula-display">\(I = \sum m_i r_i^2 = \int r^2\,dm\)</div>
+          <div class="card-badge badge-sheet">ON SHEET</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Moment of Inertia</div>
+          <div class="card-annotation">Rotational equivalent of mass. <strong>More mass farther from axis → larger I → harder to spin.</strong> For disk: I = ½mr². For rod about end: I = ⅓mL².</div>
+          <div class="tip-box">Parallel Axis Theorem: I = I_cm + Md² — use when axis is NOT through CM</div>
+        </div>
+      </div>
+
+      <div class="formula-card on-sheet">
+        <div class="card-top">
+          <div class="formula-display">\(L = I\omega \quad \sum\tau = \dfrac{dL}{dt}\)</div>
+          <div class="card-badge badge-sheet">ON SHEET</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Angular Momentum</div>
+          <div class="card-annotation">Conserved when <strong>net torque = 0</strong>. Classic example: skater pulls arms in → I↓ → ω↑ to keep L constant. KE increases because skater does work.</div>
+        </div>
+      </div>
+
+      <div class="formula-card derived">
+        <div class="card-top">
+          <div class="formula-display">\(KE_{total} = \tfrac{1}{2}mv^2 + \tfrac{1}{2}I\omega^2\)</div>
+          <div class="card-badge badge-derived">DERIVED</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Total KE for Rolling Object</div>
+          <div class="card-annotation">Rolling objects have <strong>both</strong> translational and rotational KE. Derived by adding both KE formulas. Use with energy conservation for ramp problems.</div>
+          <div class="tip-box">Substitute ω = v/r to get everything in terms of v, then solve.</div>
+        </div>
+      </div>
+
+      <div class="formula-card derived">
+        <div class="card-top">
+          <div class="formula-display">\(x(t) = A\cos(\omega t + \phi)\)</div>
+          <div class="card-badge badge-derived">DERIVED</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Simple Harmonic Motion (SHM)</div>
+          <div class="card-annotation">General solution to SHM differential equation. <span class="key">ω = √(k/m)</span>, period <span class="key">T = 2π/ω</span>. <strong>Period does NOT depend on amplitude.</strong></div>
+          <div class="vars">
+            <span class="var-tag">A = amplitude</span>
+            <span class="var-tag">φ = phase shift</span>
+            <span class="var-tag">ω = angular frequency</span>
+          </div>
+          <div class="tip-box">At max displacement: v=0, a=max. At x=0: v=max, a=0.</div>
+        </div>
+      </div>
+
+      <div class="formula-card warning">
+        <div class="card-top">
+          <div class="formula-display">Centripetal force ≠ extra force on FBD</div>
+          <div class="card-badge badge-warn">WATCH OUT</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Common FRQ Mistakes</div>
+          <div class="card-annotation">
+            <span class="warn">❌ Adding centripetal force to FBD</span><br>
+            <span class="warn">❌ Assuming F_N = mg always</span><br>
+            <span class="warn">❌ Using energy conservation when friction exists without W_nc</span><br>
+            <span class="warn">❌ Forgetting rotational KE for rolling objects</span><br>
+            <span class="warn">❌ Using F = -dU/dx for nonconservative forces</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
